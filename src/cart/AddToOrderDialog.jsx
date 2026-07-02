@@ -9,6 +9,8 @@ const SINGLE_IDS = ["8oz-container", "mini-bags"];
 const PLATTER_IDS = ["party-tray", "pink-box", "mini-box", "jumbo-bag"];
 const platterSizes = PACKAGES.filter((p) => PLATTER_IDS.includes(p.id));
 
+export const ESCARCHADO_PRICE = 1;
+
 function ChamoyPicker({ chamoy, setChamoy }) {
   return (
     <div className="mt-6">
@@ -35,6 +37,39 @@ function ChamoyPicker({ chamoy, setChamoy }) {
           Extra chamoy 🔥 <span className={chamoy === "extra" ? "text-blush" : "text-tajin"}>+$1</span>
         </button>
       </div>
+    </div>
+  );
+}
+
+function EscarchadoToggle({ escarchado, setEscarchado, hasGummies }) {
+  return (
+    <div className="mt-6">
+      <p className="font-display text-sm font-semibold tracking-wide uppercase text-ink/70">Escarchado</p>
+      <button
+        disabled={!hasGummies}
+        onClick={() => setEscarchado(!escarchado)}
+        className={`mt-3 flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-all ${
+          escarchado
+            ? "border-chamoy bg-chamoy text-cream shadow-md"
+            : "border-blush bg-white text-ink/80 hover:border-chamoy/50"
+        } disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-blush`}
+      >
+        <span>
+          Make it escarchado ✨ <span className={escarchado ? "text-blush" : "text-tajin"}>+${ESCARCHADO_PRICE}</span>
+        </span>
+        <span
+          className={`flex h-5 w-5 items-center justify-center rounded-full border text-xs ${
+            escarchado ? "border-cream bg-cream text-chamoy" : "border-blush"
+          }`}
+        >
+          {escarchado ? "✓" : ""}
+        </span>
+      </button>
+      <p className="mt-2 text-xs leading-relaxed text-ink/50">
+        {hasGummies
+          ? "Frosted candy-sugar finish — solo para gomitas 🍬 (gummy candies only)."
+          : "Escarchado is only available for gummy candies — pick a gomita to unlock it."}
+      </p>
     </div>
   );
 }
@@ -75,6 +110,7 @@ export default function AddToOrderDialog() {
   const [platterSize, setPlatterSize] = useState("party-tray");
   const [picked, setPicked] = useState([]);
   const [chamoy, setChamoy] = useState("regular");
+  const [escarchado, setEscarchado] = useState(false);
   const [qty, setQty] = useState(1);
 
   useEffect(() => {
@@ -89,6 +125,7 @@ export default function AddToOrderDialog() {
       setPicked(dialogPreselect.slice(0, 1));
     }
     setChamoy("regular");
+    setEscarchado(false);
     setQty(1);
   }, [pkg, dialogPreselect]);
 
@@ -103,7 +140,12 @@ export default function AddToOrderDialog() {
       ? PACKAGES.find((p) => p.id === singleSize)
       : PACKAGES.find((p) => p.id === platterSize);
   const maxCandies = isRimdip ? 0 : mode === "single" ? 1 : activePkg.maxCandies;
-  const unitPrice = activePkg.price + (!isRimdip && chamoy === "extra" ? EXTRA_CHAMOY_PRICE : 0);
+  const hasGummies = picked.some((id) => CANDIES.find((c) => c.id === id)?.category === "gummies");
+  const escarchadoOn = escarchado && hasGummies;
+  const unitPrice =
+    activePkg.price +
+    (!isRimdip && chamoy === "extra" ? EXTRA_CHAMOY_PRICE : 0) +
+    (!isRimdip && escarchadoOn ? ESCARCHADO_PRICE : 0);
   const canAdd = isRimdip || picked.length > 0;
 
   const toggle = (id) => {
@@ -130,6 +172,7 @@ export default function AddToOrderDialog() {
       maxCandies: isRimdip ? 0 : maxCandies,
       candies: isRimdip ? [] : picked,
       chamoy: isRimdip ? "regular" : chamoy,
+      escarchado: !isRimdip && escarchadoOn,
       qty,
     });
     closeDialog();
@@ -182,6 +225,7 @@ export default function AddToOrderDialog() {
                 </p>
                 <CandyChips picked={picked} toggle={toggle} max={1} />
                 <ChamoyPicker chamoy={chamoy} setChamoy={setChamoy} />
+                <EscarchadoToggle escarchado={escarchadoOn} setEscarchado={setEscarchado} hasGummies={hasGummies} />
               </>
             ) : (
               <>
@@ -216,6 +260,7 @@ export default function AddToOrderDialog() {
 
                 <CandyChips picked={picked} toggle={toggle} max={maxCandies} />
                 <ChamoyPicker chamoy={chamoy} setChamoy={setChamoy} />
+                <EscarchadoToggle escarchado={escarchadoOn} setEscarchado={setEscarchado} hasGummies={hasGummies} />
               </>
             )}
           </>

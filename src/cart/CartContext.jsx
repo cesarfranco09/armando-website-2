@@ -9,7 +9,7 @@ function reducer(state, action) {
     case "add": {
       const item = action.item;
       // merge identical lines (same package, candies, chamoy)
-      const key = (it) => `${it.packageId}|${[...it.candies].sort().join(",")}|${it.chamoy}`;
+      const key = (it) => `${it.packageId}|${[...it.candies].sort().join(",")}|${it.chamoy}|${it.escarchado ? 1 : 0}`;
       const existing = state.find((it) => key(it) === key(item));
       if (existing) {
         return state.map((it) =>

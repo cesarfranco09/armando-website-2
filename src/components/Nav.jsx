@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useCart } from "../cart/CartContext";
+import Logo from "./Logo";
 
 const LINKS = [
   { label: "Menu", href: "#menu" },
@@ -46,12 +47,10 @@ export default function Nav() {
         <a
           href="#top"
           onClick={(e) => goTo(e, "#top")}
-          className={`flex items-baseline gap-1.5 ${textClass}`}
+          aria-label="Heaven Sweets — back to top"
+          className={`transition-colors ${textClass}`}
         >
-          <span className="font-script text-2xl leading-none">Heaven</span>
-          <span className={`text-[0.58rem] font-medium tracking-[0.4em] uppercase ${dark ? "text-blush" : "text-ink/60"}`}>
-            Sweets
-          </span>
+          <Logo className="h-14 w-14" />
         </a>
 
         <div className="hidden items-center gap-8 md:flex">

@@ -1,11 +1,11 @@
 import { PHONE_DISPLAY, PHONE_SMS, INSTAGRAM, IG_HANDLE } from "../data/menu";
+import Logo from "./Logo";
 
 export default function Footer() {
   return (
     <footer className="bg-chamoy-dark text-cream">
       <div className="mx-auto max-w-6xl px-6 py-16 text-center">
-        <p className="font-script text-5xl">Heaven</p>
-        <p className="mt-1 text-[0.6rem] font-medium tracking-[0.5em] uppercase text-blush">sweets</p>
+        <Logo className="mx-auto h-44 w-44 text-cream" />
 
         <div className="mx-auto mt-8 flex max-w-md flex-col items-center gap-2 text-sm text-cream/70">
           <p>🧸 Candy's for all occasions · Dulces para toda ocasión</p>

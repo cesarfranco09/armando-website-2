@@ -74,7 +74,8 @@ export default function CartDrawer() {
                       )}
                       {it.maxCandies !== 0 && (
                         <p className="mt-0.5 text-xs uppercase tracking-wide text-tajin">
-                          {it.chamoy} chamoy{it.chamoy === "extra" && " +$1 🔥"}
+                          {it.chamoy === "extra" ? "extra chamoy +$1 🔥" : "regular chamoy"}
+                          {it.escarchado && " · escarchado +$1 ✨"}
                         </p>
                       )}
                     </div>

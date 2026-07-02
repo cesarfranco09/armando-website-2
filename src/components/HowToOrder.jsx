@@ -6,7 +6,7 @@ const STEPS = [
   { n: "01", title: "What type of candy", desc: "Pick from the menu — gomitas, cacahuates, dulces tradicionales." },
   { n: "02", title: "How many containers", desc: "One 8oz for you, or a party tray for everyone." },
   { n: "03", title: "What size", desc: "Mini bags to party trays — every budget is covered." },
-  { n: "04", title: "Regular or extra chamoy", desc: "Be honest with yourself. It's extra. 🔥" },
+  { n: "04", title: "Regular or extra chamoy", desc: "Extra chamoy is +$1 🔥 — and gummy candies can come escarchadas ✨ (+$1, gomitas only)." },
 ];
 
 export default function HowToOrder() {

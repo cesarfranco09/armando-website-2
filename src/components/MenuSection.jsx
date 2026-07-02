@@ -50,8 +50,9 @@ export default function MenuSection() {
           <p className="text-xs font-medium tracking-[0.45em] uppercase text-tajin">the menu · el menú</p>
           <h2 className="mt-3 font-script text-6xl text-chamoy sm:text-7xl">Menu</h2>
           <p className="mx-auto mt-4 max-w-md text-ink/60">
-            Every candy comes regular or <em className="text-chamoy">extra</em> chamoy —
-            tap one to grab it in an 8oz container, or build a tray below.
+            Every candy comes regular or <em className="text-chamoy">extra</em> chamoy — and
+            gomitas can come <em className="text-chamoy">escarchadas</em> ✨. Tap one to grab
+            it in an 8oz container, or build a tray below.
           </p>
         </Reveal>
 

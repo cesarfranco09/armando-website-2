@@ -6,7 +6,6 @@ import AddToOrderDialog from "./cart/AddToOrderDialog";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Intro from "./components/Intro";
-import FloatSection from "./components/FloatSection";
 import MenuSection from "./components/MenuSection";
 import PackagesSection from "./components/PackagesSection";
 import HowToOrder from "./components/HowToOrder";
@@ -44,7 +43,6 @@ export default function App() {
       <main>
         <Hero />
         <Intro />
-        <FloatSection />
         <MenuSection />
         <PackagesSection />
         <HowToOrder />

@@ -7,8 +7,14 @@ export function buildOrderMessage(items, total) {
     const picks = it.candies.length
       ? ` — ${it.candies.map(candyName).join(", ")}`
       : "";
-    const chamoy = it.maxCandies === 0 ? "" : it.chamoy === "extra" ? " — extra chamoy (+$1)" : " — regular chamoy";
-    return `• ${it.qty}× ${it.name} ($${it.price} each)${picks}${chamoy}`;
+    const chamoy =
+      it.maxCandies === 0
+        ? ""
+        : it.chamoy === "extra"
+          ? " — extra chamoy (+$1)"
+          : " — regular chamoy";
+    const escarchado = it.escarchado ? " — escarchado (+$1)" : "";
+    return `• ${it.qty}× ${it.name} ($${it.price} each)${picks}${chamoy}${escarchado}`;
   });
   return [
     "Hola Heaven Sweets! 🎀 I'd like to place an order:",
