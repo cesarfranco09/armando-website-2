@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-chamoy: #a31621;
+  --color-chamoy-deep: #5c0a12;
+  --color-chamoy-dark: #3d060c;
+  --color-tajin: #d2542b;
+  --color-blush: #eec6c7;
+  --color-blush-light: #f6e3e1;
+  --color-cream: #fff9f4;
+  --color-ink: #1a1214;
+  --color-gold: #c9973f;
+
+  --font-script: "Pinyon Script", cursive;
+  --font-display: "Fraunces", serif;
+  --font-sans: "Outfit", sans-serif;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  @apply bg-cream text-ink font-sans antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-chamoy);
+  color: var(--color-cream);
+}
+
+/* film grain over cinematic sections */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  z-index: 5;
+}
+
+/* scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(38px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* scroll hint bob */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+.animate-bob {
+  animation: bob 2.2s ease-in-out infinite;
+}
+
+/* cart drawer slide */
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.animate-slide-in {
+  animation: slide-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.animate-pop-in {
+  animation: pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* thin elegant scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-blush);
+  border-radius: 8px;
+  border: 2px solid var(--color-cream);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-chamoy); }
