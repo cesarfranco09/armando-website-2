@@ -190,15 +190,23 @@ export default function AddToOrderDialog() {
         data-lenis-prevent
         className="animate-pop-in relative m-0 max-h-[88vh] w-full overflow-y-auto overscroll-contain rounded-t-3xl bg-cream p-6 shadow-2xl sm:m-6 sm:max-w-lg sm:rounded-3xl sm:p-8"
       >
+        <button
+          onClick={close}
+          aria-label="Close"
+          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-blush bg-white text-ink/70 shadow-sm transition-colors hover:bg-blush-light hover:text-chamoy"
+        >
+          ✕
+        </button>
+
         {isRimdip ? (
           <>
-            <p className="font-script text-3xl text-chamoy">{pkg.name}</p>
+            <p className="pr-10 font-script text-3xl text-chamoy">{pkg.name}</p>
             <p className="mt-1 text-sm text-ink/60">${pkg.price} · {pkg.desc}</p>
           </>
         ) : (
           <>
             {/* mode toggle */}
-            <div className="grid grid-cols-2 gap-2 rounded-2xl bg-blush-light p-1.5">
+            <div className="mr-11 grid grid-cols-2 gap-2 rounded-2xl bg-blush-light p-1.5">
               <button
                 onClick={() => switchMode("single")}
                 className={`rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ${

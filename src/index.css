@@ -19,11 +19,21 @@
 
 html {
   scroll-behavior: auto;
+  overflow-x: hidden;
 }
 
 body {
   @apply bg-cream text-ink font-sans antialiased;
   overflow-x: hidden;
+}
+
+/* clip beats hidden: no horizontal scrolling at all (pan, rubber-band, programmatic)
+   and it doesn't turn html/body into a scroll container */
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
 }
 
 ::selection {
